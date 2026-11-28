@@ -15,9 +15,9 @@ ISA 401 Final Project, Fall 2026, Team 1, Section B
 
 | Member | What I built | Portfolio project entry |
 |---|---|---|
-| Joseph Sher | Retreived MLB player statistics through an API, scraped Baseball-Reference batting data, collected player height information, and cleaned and merged multiple datasets for the offensive player performance portion of the project. Developed analyses examining challenge activity, challenge success, offensive performance, and player characteristics. |
-| [First Last] | [ ] | [ ] |
-| [First Last] | [ ] | [ ] |
+| Joseph Sher |	Retrieved MLB player statistics through an API, scraped Baseball-Reference batting data, collected player height information, and cleaned and merged multiple datasets for the offensive player performance portion of the project. Developed analyses examining challenge activity, challenge success, offensive performance, and player characteristics.|
+| Anna O'Connell | Developed Tableau visualizations examining ABS challenge frequency, challenge success rates, and differences in challenge outcomes among players. Helped evaluate how successful challenges related to offensive opportunities, including runs gained and runs cost. | [ ] |
+| Baiden Gallo | Examined offensive performance trends across the 2024, 2025, and 2026 seasons. Developed visualizations comparing batting average, OPS, on-base percentage, slugging percentage, strikeout rates, and walk rates, and helped interpret the results. | [ ] |
 
 Each member adds this project to their own portfolio site, in their own words, with a link
 back to this repository and the dashboard, and updates the Skills section of their portfolio
@@ -25,11 +25,11 @@ and of their `business_intelligence` README with skills they used in this projec
 
 ## The Question
 
-To what extent has the Automated Ball-Strike Challenge System changed the accuracy of umpire calls, offensive player performance, and game outcomes in Major League Baseball (MLB)?
+To what extent is the Automated Ball-Strike Challenge System associated with changes in offensive player performance in Major League Baseball (MLB)?
 
-This project examines how MLB's Automated Ball-Strike (ABS) Challenge System may influence the game by allowing players to challenge ball and strike calls made by home plate umpires. By combining ABS challenge information, MLB player statistics, and additional baseball data collected from multiple sources, we evaluate changes in umpire call accuracy, offensive performance, and game outcomes.
+This project examines how MLB's Automated Ball-Strike (ABS) Challenge System may influence offensive performance by allowing players to challenge ball and strike calls made by home plate umpires. By combining ABS challenge information, MLB player statistics, and additional baseball data collected from multiple sources, we evaluate how challenge activity relates to offensive statistics and player performance.
 
-The project focuses on three main areas: the effectiveness of challenges in overturning umpire decisions, the relationship between challenge activity and offensive player performance, and the broader impact of ABS on MLB games. This topic is particularly relevant because it examines how the introduction of automated technology may affect individual player decisions, offensive opportunities, and the overall game of baseball.
+The project focuses on the relationship between ABS challenges and offensive outcomes, including batting average, on-base percentage, slugging percentage, OPS, strikeouts, walks, and estimated runs gained or lost through challenges. It also examines differences in challenge success across players and height groups, as well as changes in offensive performance before and during the ABS era. This topic is particularly relevant because it explores how the introduction of automated technology may affect players' offensive opportunities, strategic decisions, and overall performance at the plate.
 
 
 ## Data Sources
