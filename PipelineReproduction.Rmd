@@ -1,0 +1,409 @@
+---
+title: "Reproducing the Pipeline"
+date: "2026-11-28"
+output: html_document
+---
+
+# Reproducing the Data Pipeline
+
+## Project Overview
+
+This project examines the relationship between Major League Baseball's Automated Ball-Strike (ABS) Challenge System and offensive player performance. The data pipeline combines ABS challenge information, MLB player and hitting information, and traditional batting statistics from multiple sources.
+
+The pipeline was developed in R and organized into four stages: data acquisition, data cleaning and transformation, data merging, and data validation. The final output is a player-season dataset that can be used for analysis and visualization in Tableau.
+
+Each row in the final dataset represents one player in one MLB season. The dataset contains traditional offensive statistics, ABS challenge measures, player identifiers, and player height information.
+
+## Software and Packages
+
+The project was developed using R and RStudio.
+
+The following R packages are used throughout the pipeline:
+
+- `dplyr` — data cleaning, transformation, filtering, and merging.
+- `purrr` — iterating over multiple seasons and combining results.
+- `readr` — importing and exporting CSV files.
+- `httr2` — making requests to the MLB Stats API.
+- `jsonlite` — converting API JSON responses into R data structures.
+- `rvest` — scraping batting tables from Baseball-Reference.
+- `knitr` — rendering the R Markdown documents.
+
+Install any packages that are not already available:
+
+```r
+install.packages(c(
+  "dplyr",
+  "purrr",
+  "readr",
+  "httr2",
+  "jsonlite",
+  "rvest",
+  "knitr"
+))
+```
+
+The pipeline also uses functions from base R.
+
+## Project Folder Structure
+
+The project should be organized as follows:
+
+```text
+Project/
+|
+|-- README.md
+|
+|-- R/
+|   |-- 01 Acquire.Rmd
+|   |-- 02 Clean.Rmd
+|   |-- 03 Merge.Rmd
+|   |-- 04 Validate and Summarize.Rmd
+|
+|-- data/
+    |
+    |-- raw/
+    |   |-- abs_challenges_raw.csv
+    |   |-- baseball_reference_raw.csv
+    |   |-- mlb_api_hitting_raw.rds
+    |   |-- mlb_people_raw.rds
+    |
+    |-- processed/
+        |-- mlb_clean.csv
+        |-- hitting_clean.csv
+        |-- abs_clean.csv
+        |-- player_height.csv
+        |-- merged_data_before_validation.csv
+        |-- final_dataset.csv
+```
+
+The R Markdown documents are stored in the `R` folder. The `data/raw` folder contains the original source data, while the `data/processed` folder contains cleaned and integrated datasets.
+
+The relative file paths in the R Markdown documents use `../data/`. Therefore, the documents should be run from their location in the `R` folder.
+
+## Data Sources
+
+### Source 1: Baseball Savant ABS Challenge Data
+
+Website: https://baseballsavant.mlb.com/leaderboard/abs-challenges
+
+The ABS challenge data was obtained from the Baseball Savant ABS Challenge Leaderboard and imported into R as a CSV file.
+
+The dataset contains player-level challenge information, including:
+
+- Total challenges
+- Successful challenges
+- Unsuccessful challenges
+- Challenge success percentage
+- Estimated runs above average
+- Estimated runs gained and runs cost
+- Strikeouts removed and walks gained through overturned calls
+
+The downloaded file is stored as:
+
+`data/raw/abs_challenges_raw.csv`
+
+The data is imported using:
+
+```r
+abs_raw <- readr::read_csv(
+  "../data/abs-challenges-2026-batter.csv"
+)
+```
+
+If reproducing the project, place the downloaded file in the location and use the filename expected by the R code. The acquisition code should be updated if the filename or directory changes.
+
+### Source 2: MLB Stats API
+
+API documentation and endpoint: https://statsapi.mlb.com/api/v1/stats
+
+The MLB Stats API was used to retrieve regular-season hitting information for 2024, 2025, and 2026. The API request was created in R using `httr2`, and the JSON response was converted into an R data structure using `jsonlite`.
+
+The hitting request uses the following parameters:
+
+- `stats = "season"`
+- `group = "hitting"`
+- `sportIds = 1`
+- `gameType = "R"`
+- `playerPool = "All"`
+- `limit = 1000`
+
+The API was also used to retrieve player information, including player IDs and listed heights, through the `/api/v1/people` endpoint.
+
+The raw API files are stored as:
+
+- `data/raw/mlb_api_hitting_raw.rds`
+- `data/raw/mlb_people_raw.rds`
+
+The RDS format preserves the nested data structures returned by the API.
+
+### Source 3: Baseball-Reference
+
+Website: https://www.baseball-reference.com/leagues/majors/
+
+Baseball-Reference was used to retrieve standard MLB batting statistics for the 2024, 2025, and 2026 seasons.
+
+The `rvest` package was used to read the HTML page, locate the standard batting table, and convert it into an R data frame.
+
+The collected fields include player, team, games, plate appearances, at-bats, hits, home runs, walks, strikeouts, batting average, on-base percentage, slugging percentage, and OPS.
+
+The raw output is stored as:
+
+`data/raw/baseball_reference_raw.csv`
+
+## Instructions for Reproducing the Pipeline
+
+Run the four R Markdown documents in the order below. Each stage uses the files created by the preceding stage.
+
+### Step 1: Acquire the Raw Data
+
+Open `01 Acquire.Rmd` in RStudio.
+
+This document collects the original data from the three sources.
+
+**Baseball-Reference acquisition**
+
+The `get_mlb_stats()` function accepts a season as an input. It constructs the corresponding Baseball-Reference URL, reads the webpage with `rvest::read_html()`, extracts the standard batting table, removes special characters from player names, selects the relevant batting columns, and adds the season.
+
+The function is applied to the three seasons using:
+
+```r
+seasons <- c(2024, 2025, 2026)
+
+mlb_stats <- purrr::map_df(
+  seasons,
+  get_mlb_stats
+)
+```
+
+This produces one combined Baseball-Reference batting dataset.
+
+**ABS data acquisition**
+
+Download the ABS challenge CSV from Baseball Savant and place it in the expected raw-data location.
+
+Import it into R using `readr::read_csv()`.
+
+**MLB Stats API acquisition**
+
+The `get_hitting()` function sends an API request for regular-season hitting statistics for a specified season. The function extracts the hitting records, adds the season, and returns the resulting data.
+
+The function is applied to all three seasons using `purrr::map_df()`.
+
+The API is also queried through the `/api/v1/people` endpoint to retrieve player information. Player IDs are collected from the hitting data, divided into groups of up to 50, and requested in batches.
+
+Finally, save the original source data in the `data/raw` folder using the filenames listed in the project folder structure.
+
+### Step 2: Clean and Transform the Data
+
+Open `02 Clean.Rmd` in RStudio.
+
+This document imports the raw datasets and prepares each source for merging.
+
+**Baseball-Reference cleaning**
+
+The Baseball-Reference fields are renamed to standardized names, including:
+
+- `Player` becomes `player_name`
+- `Team` becomes `team_name`
+- `G` becomes `games`
+- `PA` becomes `plate_appearances`
+- `BA` becomes `avg`
+- `OBP` becomes `obp`
+- `SLG` becomes `slg`
+- `OPS` becomes `ops`
+
+A standardized player matching field called `player_key` is created by converting player names to lowercase and removing leading and trailing spaces.
+
+**MLB Stats API cleaning**
+
+The nested API response is transformed into individual columns for player ID, player name, plate appearances, batting average, on-base percentage, slugging percentage, OPS, home runs, walks, strikeouts, and season.
+
+Player IDs are converted to character format, and the same standardized `player_key` is created.
+
+**ABS challenge data cleaning**
+
+The ABS dataset is reduced to the fields relevant to the project. Columns are renamed to make the challenge measures easier to interpret.
+
+For example:
+
+- `n_challenges` becomes `challenges`
+- `n_overturns` becomes `challenge_wins`
+- `n_confirms` becomes `challenge_losses`
+- `rate_overturns` becomes `win_percentage`
+- `n_strikeouts_flip` becomes `strikeouts_removed`
+- `n_walks_flip` becomes `walks_gained`
+
+A standardized player matching key is also created.
+
+**Player height cleaning**
+
+Player IDs and height values are selected from the MLB people data. Height values are separated into feet and inches and converted into total inches using:
+
+`height_inches = feet * 12 + inches`
+
+The cleaned player height data is prepared for joining to the main dataset.
+
+**Save the cleaned datasets**
+
+Export the cleaned data into the `data/processed` folder:
+
+- `mlb_clean.csv`
+- `hitting_clean.csv`
+- `abs_clean.csv`
+- `player_height.csv`
+
+### Step 3: Merge the Data Sources
+
+Open `03 Merge.Rmd` in RStudio.
+
+This document reads the cleaned files and combines them into a single player-season dataset.
+
+**Combine MLB Stats API and Baseball-Reference**
+
+The MLB Stats API hitting data and Baseball-Reference batting data are joined using:
+
+- `player_key`
+- `year`
+
+A left join is used so that the MLB Stats API player-season records remain the starting point of the combined dataset.
+
+The overlapping batting statistics are retained temporarily so that the two sources can be compared.
+
+**Add ABS challenge data**
+
+The ABS data is assigned the year 2026 because the challenge data used in this project represents the 2026 ABS season.
+
+The ABS data is then joined to the combined batting data using `player_key` and `year`.
+
+A left join preserves the batting records even when a matching ABS record is unavailable.
+
+**Handle multiple-team seasons**
+
+For players who appeared for multiple teams during a season, the Baseball-Reference `2TM` total-season record is retained instead of the separate team records.
+
+This prevents a player who changed teams from being represented by multiple team-level batting lines in the final player-season dataset.
+
+**Compare overlapping batting statistics**
+
+The overlapping batting statistics from the two sources are compared by calculating absolute differences in batting average, on-base percentage, slugging percentage, and OPS.
+
+This provides a consistency check between the sources.
+
+**Select the final batting and ABS fields**
+
+The dataset is reduced to the variables needed for the project, including player information, season, team, offensive statistics, challenge statistics, and an ABS matching indicator.
+
+The `abs_data_matched` field identifies whether a player-season record successfully matched an ABS challenge record.
+
+The `period` field distinguishes pre-ABS seasons from the ABS season.
+
+**Add player height**
+
+Player height is joined to the main dataset using the MLB player ID.
+
+Height is also divided into three groups using `dplyr::ntile()`: Shortest Third, Middle Third, and Tallest Third.
+
+**Save the merged dataset**
+
+The intermediate merged dataset is saved as:
+
+`data/processed/merged_data_before_validation.csv`
+
+### Step 4: Validate and Summarize the Data
+
+Open `04 Validate and Summarize.Rmd` in RStudio.
+
+This document imports the merged dataset and performs the final data-quality checks.
+
+The validation process includes:
+
+1. Checking for duplicate column names.
+2. Checking for duplicate player-season records.
+3. Reviewing missing values by column.
+4. Checking for negative values in relevant counting statistics.
+5. Checking whether challenge wins plus challenge losses equal total challenges.
+6. Checking that challenge win percentages fall between zero and one.
+7. Checking player heights for values outside the expected range of 60 to 90 inches.
+8. Summarizing the number of records by season.
+9. Summarizing offensive statistics and ABS challenge activity.
+10. Reviewing the distribution of player height groups.
+
+The final dataset is exported as:
+
+`data/processed/final_dataset.csv`
+
+This file is the main output of the project and is used for the subsequent analysis and Tableau visualizations.
+
+## Final Dataset Structure
+
+The final dataset is organized at the player-season level, with one intended observation for each player in each season.
+
+Its 30 variables fall into four general categories:
+
+**Player and season information**
+- `player_id`
+- `player_name`
+- `player_key`
+- `year`
+- `team`
+- `period`
+
+**Offensive performance**
+- `plate_appearances`
+- `games`
+- `at_bats`
+- `hits`
+- `avg`
+- `obp`
+- `slg`
+- `ops`
+- `home_runs`
+- `walks`
+- `strikeouts`
+
+**ABS challenge information**
+- `runs_above_avg`
+- `runs_gained`
+- `runs_cost`
+- `challenges`
+- `challenge_wins`
+- `challenge_losses`
+- `win_percentage`
+- `strikeouts_removed`
+- `walks_gained`
+- `abs_data_matched`
+
+**Player physical characteristics**
+- `height_text`
+- `height_inches`
+- `height_group`
+
+The final dataset supports comparisons of offensive performance across seasons, as well as player-level analysis of ABS challenge activity during 2026.
+
+## Important Assumptions and Limitations
+
+- ABS challenge data in this project is associated with the 2026 season. The 2024 and 2025 seasons are used as pre-ABS comparisons and do not contain equivalent challenge records.
+- An unmatched player record is not automatically treated as a player with zero ABS challenges. Missing challenge information is kept distinct from a confirmed zero.
+- Player names are standardized for matching, but name-based matching can still produce unmatched records or incorrect matches in some circumstances.
+- Players who appeared for multiple teams in one season are represented using their total-season `2TM` record when available.
+- Player height is obtained from MLB player information and is treated as a player characteristic.
+- The comparison of offensive statistics across seasons is observational. It does not establish that ABS caused changes in offensive performance.
+- External websites and API responses may change over time. Reproducing the pipeline may require updating source URLs, selectors, or downloaded files.
+- The ABS CSV should be checked to confirm that it contains the intended set of player records and is not limited to a partial leaderboard download.
+
+## Reproducibility Checklist
+
+Before running the project, confirm that:
+
+- [ ] R and RStudio are installed.
+- [ ] The required R packages are installed.
+- [ ] The project folder structure is correct.
+- [ ] The ABS CSV is in the expected raw-data location.
+- [ ] The R Markdown documents are stored in the `R` folder.
+- [ ] The raw data files are created by running the acquisition document.
+- [ ] The cleaning document runs successfully.
+- [ ] The merge document runs successfully.
+- [ ] The validation document runs successfully.
+- [ ] The final `final_dataset.csv` file is created in `data/processed`.
+
+The pipeline should be run in order: **01 Acquire → 02 Clean → 03 Merge → 04 Validate and Summarize**.
