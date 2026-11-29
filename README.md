@@ -54,7 +54,7 @@ This project uses 4 R markdown files to cohesively organize data acquisition, cl
 | 1. Acquire | `markdowns/01_acquire.Rmd` | Collects raw data through web scraping, retrieves information through an API, and imports data from a CSV file. It also saves the original datasets in data/raw/. |
 | 2. Clean and transform | `markdowns/02_clean.Rmd` | Cleans and standardizes the individual datasets, renames variables, converts data types, standardizes player names and matching keys, and prepares the datasets for merging. Saves cleaned datasets in data/processed/. |
 | 3. Merge | `markdowns/03_merge.Rmd` | Combines batting statistics from the MLB API and Baseball-Reference using player identifiers, player names, and season. Adds ABS challenge statistics and player height information, handles duplicate team records, compares overlapping statistics, and creates additional variables such as height hroups and ABS data indicators. |
-| 4. Validate and summarize | `markdowns/04_validate.Rmd` | Checks for duplicate player-season records, missing values, invalid statistics, unmatches records, and challenge total inconsistencies. Produces summary statistics and exports final validated dataset for Tableau analysis.|
+| 4. Validate and summarize | `markdowns/04_validate.Rmd` | Checks for duplicate player-season records, missing values, invalid statistics, unmatched records, and challenge total inconsistencies. Produces summary statistics and exports final validated dataset for Tableau analysis.|
 
 Raw files go in `data/raw/`; the cleaned and merged files go in `data/processed/`.
 
@@ -191,6 +191,5 @@ Although this project combines multiple data sources and provides several perspe
 
 9) Offensive performance factors: Statistics such as OPS, batting average, walks, and strikeouts are influenced by many factors beyond challenge outcomes. Observed relationships do not establish that ABS directly caused changes in player performance.
 
-10) Game-level outcomes: Player-level statistics alone cannot fully explain changes in game outcomes. Additional game-level information is necessary to evaluate scoring, wins and losses, and other team-level results.
 
-Despite these limitations, the project provides a data-driven examination of how the ABS Challenge System relates to umpire accuracy, offensive player performance, and the broader MLB experience.
+Despite these limitations, the project provides a data-driven examination of how the ABS Challenge System relates to offensive player performance.
