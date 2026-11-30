@@ -283,11 +283,6 @@ For players who appeared for multiple teams during a season, the Baseball-Refere
 
 This prevents a player who changed teams from being represented by multiple team-level batting lines in the final player-season dataset.
 
-**Compare overlapping batting statistics**
-
-The overlapping batting statistics from the two sources are compared by calculating absolute differences in batting average, on-base percentage, slugging percentage, and OPS.
-
-This provides a consistency check between the sources.
 
 **Select the final batting and ABS fields**
 

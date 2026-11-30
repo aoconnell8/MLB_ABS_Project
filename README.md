@@ -134,8 +134,6 @@ Several data inconsistencies had to be addressed when combining information from
 
 - Duplicate team records: Some players appeared multiple times in Baseball-Reference because they played for multiple teams during a season. Combined-team records (2TM) were retained instead of separate team records to prevent duplicate player-season observations.
 
-- Overlapping batting statistics: Baseball-Reference and the MLB Stats API contained overlapping offensive statistics. These values were compared during merging and were generally consistent, with only a small difference in OPS due to rounding.
-
 - Missing ABS records: ABS challenge information was only available for the 2026 season. The 2024 and 2025 observations therefore have missing ABS fields because those seasons are classified as pre-ABS. Additionally, 225 of the 750 observations from 2026 did not have a matched ABS record. These missing values were preserved rather than automatically replaced with zero because an unmatched record does not necessarily establish that a player had zero challenges.
 
 - Missing Baseball-Reference fields: A total of 59 observations had missing team, games, at-bats, and hits information. These records were retained in the final dataset rather than removed, preserving the available player information from the other sources.
