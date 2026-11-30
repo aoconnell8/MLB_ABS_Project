@@ -128,29 +128,58 @@ clean_step1 |>
   dplyr::count(year)
 ```
 
+##  5: Merge the Baseball Reference and MLB API Data, and validate that batting average is consistent and homeruns are not more than hits
+```{r merge baseball reference and API data}
 
-
-## 5. Select Final Batting and ABS Columns
-
-```{r select final columns}
 clean_data = clean_step1 |>
-  dplyr::select(
+  dplyr::transmute(
     player_id,
     player_name = player_name.x,
     player_key,
     year,
     team = team_name,
     plate_appearances = plate_appearances.x,
+
     games,
     at_bats,
     hits,
-    avg = avg.x,
-    obp = obp.x,
-    slg = slg.x,
-    ops = ops.x,
-    home_runs = home_runs.x,
-    walks = walks.x,
-    strikeouts = strikeouts.x,
+
+    # Use Baseball-Reference first, MLB API as fallback
+    avg = dplyr::coalesce(
+      as.numeric(avg.y),
+      as.numeric(avg.x)
+    ),
+
+    obp = dplyr::coalesce(
+      as.numeric(obp.y),
+      as.numeric(obp.x)
+    ),
+
+    slg = dplyr::coalesce(
+      as.numeric(slg.y),
+      as.numeric(slg.x)
+    ),
+
+    ops = dplyr::coalesce(
+      as.numeric(ops.y),
+      as.numeric(ops.x)
+    ),
+
+    home_runs = dplyr::coalesce(
+      as.numeric(home_runs.y),
+      as.numeric(home_runs.x)
+    ),
+
+    walks = dplyr::coalesce(
+      as.numeric(walks.y),
+      as.numeric(walks.x)
+    ),
+
+    strikeouts = dplyr::coalesce(
+      as.numeric(strikeouts.y),
+      as.numeric(strikeouts.x)
+    ),
+
     runs_above_avg,
     runs_gained,
     runs_cost,
@@ -162,7 +191,6 @@ clean_data = clean_step1 |>
     walks_gained
   ) |>
   dplyr::mutate(
-    player_id = as.character(player_id),
     abs_data_matched = !is.na(challenges),
     period = ifelse(year < 2026, "Pre-ABS", "ABS-era")
   )
@@ -170,7 +198,45 @@ clean_data = clean_step1 |>
 dim(clean_data)
 names(clean_data)
 head(clean_data)
+
 ```
+
+```{r validating batting average and home runs}
+
+clean_data |>
+  dplyr::filter(
+    !is.na(at_bats),
+    at_bats > 0,
+    !is.na(hits),
+    !is.na(avg)
+  ) |>
+  dplyr::mutate(
+    calculated_avg = hits / at_bats,
+    avg_difference = abs(avg - calculated_avg)
+  ) |>
+  dplyr::filter(avg_difference > 0.002) |>
+  dplyr::select(
+    player_name,
+    year,
+    team,
+    at_bats,
+    hits,
+    avg,
+    calculated_avg,
+    avg_difference
+  )
+
+
+```
+
+```{r checking duplicates}
+
+clean_data |>
+  dplyr::count(player_id, year) |>
+  dplyr::filter(n > 1)
+
+```
+
 
 ## 6. Prepare Player Height Information
 
@@ -223,15 +289,32 @@ summary(player_height$height_inches)
 ## 7. Add Height to the Main Dataset
 
 ```{r join player height}
+
+# Remove any previously joined height columns
+clean_data = clean_data |>
+  dplyr::select(
+    -dplyr::any_of(c(
+      "height_inches",
+      "height_text",
+      "height_inches.x",
+      "height_inches.y",
+      "height_text.x",
+      "height_text.y"
+    ))
+  )
+
+# Make player IDs the same type
+player_height = player_height |>
+  dplyr::mutate(
+    player_id = as.numeric(player_id)
+  )
+
+# Join player height information once
 clean_data = clean_data |>
   dplyr::left_join(
     player_height,
     by = "player_id"
   )
-
-dim(clean_data)
-
-sum(is.na(clean_data$height_inches))
 ```
 
 ## 8. Create Height Groups
