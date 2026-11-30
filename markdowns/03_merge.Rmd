@@ -56,10 +56,9 @@ mlb_clean <- mlb_clean |>
 ```{r}
 # Check MLB API duplicates
 hitting_clean |>
-  dplyr::count(player_key, year) |>
+  dplyr::count(player_id, year) |>
   dplyr::filter(n > 1)
-
-# Check Baseball-Reference duplicates
+# Check Baseball Reference Duplicates
 mlb_clean |>
   dplyr::count(player_key, year) |>
   dplyr::filter(n > 1)
@@ -142,22 +141,51 @@ clean_step1 = clean_step1 |>
     )
   )
 
-ops_check = clean_step1 |>
+ops_differences <- clean_step1 |>
   dplyr::mutate(
     avg_difference = abs(avg.x - avg.y),
     obp_difference = abs(obp.x - obp.y),
     slg_difference = abs(slg.x - slg.y),
     ops_difference = abs(ops.x - ops.y)
   ) |>
-  dplyr::summarise(
-    max_avg_difference = max(avg_difference, na.rm = TRUE),
-    max_obp_difference = max(obp_difference, na.rm = TRUE),
-    max_slg_difference = max(slg_difference, na.rm = TRUE),
-    max_ops_difference = max(ops_difference, na.rm = TRUE)
+  dplyr::select(
+    player_id,
+    player_name.x,
+    player_name.y,
+    player_key,
+    year,
+    team_name,
+    avg.x,
+    avg.y,
+    obp.x,
+    obp.y,
+    slg.x,
+    slg.y,
+    ops.x,
+    ops.y,
+    avg_difference,
+    obp_difference,
+    slg_difference,
+    ops_difference
   )
 
-ops_check
+ops_differences |>
+  dplyr::arrange(dplyr::desc(ops_difference)) |>
+  dplyr::slice_head(n = 15)
 ```
+
+
+```{r summarizing differences}
+ops_differences |>
+  dplyr::summarise(
+    avg_difference = mean(avg_difference, na.rm = TRUE),
+    obp_difference = mean(obp_difference, na.rm = TRUE),
+    slg_difference = mean(slg_difference, na.rm = TRUE),
+    ops_difference = mean(ops_difference, na.rm = TRUE)
+  )
+```
+
+
 
 ## 6. Select Final Batting and ABS Columns
 
