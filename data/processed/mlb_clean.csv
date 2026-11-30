@@ -83,7 +83,7 @@ Ali Sánchez,2TM,12,23,23,5,0,0,6,0.217,0.217,0.304,0.522,2025,ali sánchez
 Ali Sánchez,NYY,51,92,86,21,1,1,25,0.244,0.275,0.302,0.577,2026,ali sánchez
 Alika Williams,PIT,37,96,87,18,0,3,22,0.207,0.242,0.299,0.541,2024,alika williams
 Alika Williams,ATH,88,231,215,58,4,10,50,0.27,0.307,0.428,0.735,2026,alika williams
-Amed Rosario,2TM,27,71,68,12,1,2,25,0.176,0.211,0.235,0.447,2024,amed rosario
+Amed Rosario,3TM,103,346,332,93,3,9,73,0.28,0.306,0.38,0.686,2024,amed rosario
 Amed Rosario,2TM,62,191,181,50,6,7,31,0.276,0.309,0.436,0.745,2025,amed rosario
 Amed Rosario,NYY,87,244,227,54,10,14,57,0.238,0.279,0.405,0.684,2026,amed rosario
 Andre Pallante,STL,1,0,0,0,0,0,0,NA,NA,NA,NA,2025,andre pallante
@@ -157,9 +157,9 @@ Austin Riley,ATL,110,469,425,109,19,37,118,0.256,0.322,0.461,0.783,2024,austin r
 Austin Riley,ATL,102,447,416,108,16,27,128,0.26,0.309,0.428,0.737,2025,austin riley
 Austin Riley,ATL,159,630,566,124,19,48,201,0.219,0.29,0.364,0.654,2026,austin riley
 Austin Shenton,TBR,19,50,42,9,1,8,14,0.214,0.34,0.405,0.745,2024,austin shenton
-Austin Slater,2TM,51,133,108,20,1,18,37,0.185,0.308,0.222,0.53,2024,austin slater
+Austin Slater,3TM,84,212,177,37,2,26,60,0.209,0.321,0.266,0.586,2024,austin slater
 Austin Slater,2TM,65,160,148,32,5,11,51,0.216,0.27,0.372,0.642,2025,austin slater
-Austin Slater,2TM,21,49,43,9,0,5,15,0.209,0.286,0.233,0.518,2026,austin slater
+Austin Slater,3TM,28,74,65,15,0,8,21,0.231,0.311,0.277,0.588,2026,austin slater
 Austin Voth,SEA,1,0,0,0,0,0,0,NA,NA,NA,NA,2024,austin voth
 Austin Warren,NYM,1,0,0,0,0,0,0,NA,NA,NA,NA,2026,austin warren
 Austin Wells,NYY,115,414,354,81,13,47,87,0.229,0.322,0.395,0.718,2024,austin wells
@@ -167,7 +167,7 @@ Austin Wells,NYY,126,448,401,88,21,30,118,0.219,0.275,0.436,0.712,2025,austin we
 Austin Wells,NYY,122,388,334,62,14,48,103,0.186,0.292,0.332,0.624,2026,austin wells
 Austin Wynns,CIN,7,20,19,7,0,0,5,0.368,0.4,0.579,0.979,2024,austin wynns
 Austin Wynns,2TM,40,110,103,30,6,5,32,0.291,0.321,0.544,0.865,2025,austin wynns
-Austin Wynns,2TM,28,75,68,11,1,5,20,0.162,0.219,0.206,0.425,2026,austin wynns
+Austin Wynns,3TM,34,89,82,12,1,5,24,0.146,0.195,0.183,0.378,2026,austin wynns
 Avisaíl García,MIA,18,51,50,12,2,1,13,0.24,0.255,0.38,0.635,2024,avisaíl garcía
 B.J. Murray,CHC,7,11,11,1,0,0,4,0.091,0.091,0.091,0.182,2026,b.j. murray
 Ben Gamel,2TM,38,99,81,20,1,18,24,0.247,0.384,0.333,0.717,2024,ben gamel
@@ -266,7 +266,7 @@ Brett Baty,NYM,143,473,420,100,11,44,125,0.238,0.311,0.374,0.685,2026,brett baty
 Brett Callahan,DET,33,80,71,15,1,7,27,0.211,0.288,0.324,0.611,2026,brett callahan
 Brett Harris,OAK,36,123,103,15,3,17,25,0.146,0.276,0.262,0.539,2024,brett harris
 Brett Harris,ATH,32,84,73,20,0,7,21,0.274,0.349,0.342,0.692,2025,brett harris
-Brett Harris,2TM,6,9,6,0,0,1,2,0,0.333,0,0.333,2026,brett harris
+Brett Harris,3TM,21,51,44,6,0,3,16,0.136,0.24,0.182,0.422,2026,brett harris
 Brett Sullivan,SDP,7,17,16,3,1,1,4,0.188,0.235,0.375,0.61,2024,brett sullivan
 Brett Sullivan,PIT,3,9,6,1,0,1,3,0.167,0.333,0.167,0.5,2025,brett sullivan
 Brett Sullivan,COL,82,237,218,49,7,13,40,0.225,0.268,0.39,0.658,2026,brett sullivan
@@ -323,7 +323,7 @@ Bryson Stott,PHI,155,608,536,137,10,62,100,0.256,0.334,0.401,0.736,2026,bryson s
 Bubba Thompson,CIN,17,18,18,2,0,0,11,0.111,0.111,0.167,0.278,2024,bubba thompson
 Buck Farmer,CIN,1,0,0,0,0,0,0,NA,NA,NA,NA,2024,buck farmer
 Buddy Kennedy,2TM,14,26,21,4,1,4,7,0.19,0.308,0.381,0.689,2024,buddy kennedy
-Buddy Kennedy,2TM,11,26,24,1,0,1,7,0.042,0.115,0.042,0.157,2025,buddy kennedy
+Buddy Kennedy,3TM,13,32,29,2,0,2,8,0.069,0.156,0.103,0.26,2025,buddy kennedy
 Buddy Kennedy,2TM,25,49,43,5,0,5,15,0.116,0.224,0.14,0.364,2026,buddy kennedy
 Byron Buxton,MIN,102,388,355,99,18,20,99,0.279,0.335,0.524,0.859,2024,byron buxton
 Byron Buxton,MIN,126,542,488,129,35,41,148,0.264,0.327,0.551,0.878,2025,byron buxton
@@ -372,7 +372,7 @@ Casey Legumina,SEA,1,0,0,0,0,0,0,NA,NA,NA,NA,2025,casey legumina
 Casey Schmitt,SFG,40,113,107,27,6,4,25,0.252,0.283,0.477,0.76,2024,casey schmitt
 Casey Schmitt,SFG,95,348,312,74,12,27,83,0.237,0.305,0.401,0.706,2025,casey schmitt
 Casey Schmitt,SFG,98,409,387,105,21,11,81,0.271,0.301,0.483,0.784,2026,casey schmitt
-Cavan Biggio,2TM,34,93,78,15,3,10,30,0.192,0.3,0.321,0.621,2024,cavan biggio
+Cavan Biggio,3TM,78,224,188,37,5,24,72,0.197,0.314,0.303,0.617,2024,cavan biggio
 Cavan Biggio,KCR,37,83,69,12,1,11,21,0.174,0.296,0.246,0.543,2025,cavan biggio
 Ceddanne Rafaela,BOS,152,571,544,134,15,15,151,0.246,0.274,0.39,0.664,2024,ceddanne rafaela
 Ceddanne Rafaela,BOS,156,587,546,136,16,28,117,0.249,0.295,0.414,0.708,2025,ceddanne rafaela
@@ -492,7 +492,7 @@ Corey Seager,TEX,123,533,475,132,30,53,96,0.278,0.353,0.512,0.864,2024,corey sea
 Corey Seager,TEX,102,445,380,103,21,58,87,0.271,0.373,0.487,0.86,2025,corey seager
 Corey Seager,TEX,102,436,384,87,20,45,103,0.227,0.312,0.424,0.736,2026,corey seager
 Craig Kimbrel,BAL,1,0,0,0,0,0,0,NA,NA,NA,NA,2024,craig kimbrel
-Cristian Pache,2TM,85,182,164,32,1,17,64,0.195,0.269,0.274,0.544,2024,cristian pache
+Cristian Pache,3TM,88,183,165,33,1,17,64,0.2,0.273,0.279,0.552,2024,cristian pache
 Cristian Pache,NYM,15,8,8,1,0,0,4,0.125,0.125,0.125,0.25,2026,cristian pache
 Curt Casali,SFG,41,125,108,21,1,13,22,0.194,0.293,0.25,0.543,2024,curt casali
 Curtis Mead,TBR,38,132,122,29,1,6,30,0.238,0.282,0.287,0.569,2024,curtis mead
@@ -569,7 +569,7 @@ Denzel Clarke,ATH,47,159,148,34,3,6,61,0.23,0.274,0.372,0.646,2025,denzel clarke
 Denzel Clarke,ATH,40,87,76,12,0,8,29,0.158,0.238,0.171,0.409,2026,denzel clarke
 Denzer Guzmán,LAA,13,43,42,8,2,1,22,0.19,0.209,0.357,0.566,2025,denzer guzmán
 Denzer Guzmán,LAA,87,304,283,62,8,17,78,0.219,0.266,0.336,0.601,2026,denzer guzmán
-Derek Hill,2TM,37,127,119,28,4,3,42,0.235,0.264,0.403,0.667,2024,derek hill
+Derek Hill,3TM,53,172,162,39,7,5,56,0.241,0.271,0.42,0.69,2024,derek hill
 Derek Hill,2TM,57,149,134,29,3,9,48,0.216,0.281,0.328,0.609,2025,derek hill
 Derek Hill,2TM,117,216,199,48,11,13,69,0.241,0.291,0.442,0.733,2026,derek hill
 Derek Law,WSN,1,0,0,0,0,0,0,NA,NA,NA,NA,2024,derek law
@@ -617,7 +617,7 @@ Drey Jameson,ARI,1,0,0,0,0,0,0,NA,NA,NA,NA,2025,drey jameson
 Duke Ellis,2TM,11,5,5,1,0,0,2,0.2,0.2,0.2,0.4,2024,duke ellis
 Dustin Harris,TEX,2,7,6,2,1,1,2,0.333,0.429,1,1.429,2024,dustin harris
 Dustin Harris,TEX,19,43,40,8,1,3,13,0.2,0.256,0.35,0.606,2025,dustin harris
-Dustin Harris,2TM,17,52,43,10,0,6,7,0.233,0.333,0.302,0.636,2026,dustin harris
+Dustin Harris,3TM,45,152,133,39,0,11,20,0.293,0.353,0.383,0.737,2026,dustin harris
 Dylan Beavers,BAL,35,137,110,25,4,26,36,0.227,0.375,0.4,0.775,2025,dylan beavers
 Dylan Beavers,BAL,104,363,324,74,9,35,99,0.228,0.307,0.373,0.68,2026,dylan beavers
 Dylan Carlson,2TM,96,265,235,49,3,22,75,0.209,0.287,0.277,0.563,2024,dylan carlson
@@ -731,7 +731,7 @@ Félix Reyes,PHI,12,38,38,6,1,0,9,0.158,0.158,0.263,0.421,2026,félix reyes
 Gabe Speier,SEA,1,0,0,0,0,0,0,NA,NA,NA,NA,2026,gabe speier
 Gabriel Arias,CLE,53,161,153,34,3,6,53,0.222,0.255,0.353,0.608,2024,gabriel arias
 Gabriel Arias,CLE,129,471,432,95,11,27,162,0.22,0.274,0.363,0.638,2025,gabriel arias
-Gabriel Arias,2TM,9,15,13,3,0,1,3,0.231,0.267,0.231,0.497,2026,gabriel arias
+Gabriel Arias,3TM,51,149,140,34,5,8,60,0.243,0.282,0.371,0.653,2026,gabriel arias
 Gabriel González,MIN,7,11,8,2,0,2,2,0.25,0.455,0.25,0.705,2026,gabriel gonzález
 Gabriel Moreno,ARI,97,351,305,81,5,41,52,0.266,0.353,0.38,0.734,2024,gabriel moreno
 Gabriel Moreno,ARI,83,309,277,79,9,29,53,0.285,0.353,0.433,0.786,2025,gabriel moreno
@@ -1057,7 +1057,7 @@ Joe Mantiply,ARI,1,0,0,0,0,0,0,NA,NA,NA,NA,2025,joe mantiply
 Joel Payamps,MIL,1,0,0,0,0,0,0,NA,NA,NA,NA,2024,joel payamps
 Joey Bart,PIT,80,282,253,67,13,22,73,0.265,0.337,0.462,0.799,2024,joey bart
 Joey Bart,PIT,93,332,285,71,4,40,93,0.249,0.355,0.34,0.696,2025,joey bart
-Joey Bart,2TM,41,119,106,24,4,6,31,0.226,0.303,0.377,0.68,2026,joey bart
+Joey Bart,3TM,44,128,112,24,4,7,35,0.214,0.305,0.357,0.662,2026,joey bart
 Joey Gallo,WSN,76,260,223,36,10,32,102,0.161,0.277,0.336,0.613,2024,joey gallo
 Joey Loperfido,2TM,81,262,243,52,4,13,95,0.214,0.264,0.35,0.614,2024,joey loperfido
 Joey Loperfido,TOR,41,104,96,32,4,4,27,0.333,0.379,0.5,0.879,2025,joey loperfido
@@ -1399,7 +1399,7 @@ Luis Frías,ARI,1,0,0,0,0,0,0,NA,NA,NA,NA,2024,luis frías
 Luis García Jr.,WSN,140,528,500,141,18,27,86,0.282,0.318,0.444,0.762,2024,luis garcía jr.
 Luis García Jr.,WSN,139,526,488,123,16,27,84,0.252,0.289,0.412,0.701,2025,luis garcía jr.
 Luis García Jr.,2TM,147,543,516,143,30,25,97,0.277,0.309,0.521,0.831,2026,luis garcía jr.
-Luis Guillorme,2TM,27,70,57,9,0,12,13,0.158,0.3,0.228,0.528,2024,luis guillorme
+Luis Guillorme,3TM,77,187,161,33,0,23,36,0.205,0.301,0.273,0.574,2024,luis guillorme
 Luis Guillorme,HOU,12,21,20,3,0,1,8,0.15,0.19,0.15,0.34,2025,luis guillorme
 Luis Lara,MIL,61,212,191,47,1,18,46,0.246,0.311,0.325,0.636,2026,luis lara
 Luis Matos,SFG,45,156,150,32,5,5,24,0.213,0.237,0.347,0.584,2024,luis matos
@@ -1589,6 +1589,9 @@ Mitch White,MIL,1,0,0,0,0,0,0,NA,NA,NA,NA,2024,mitch white
 MJ Melendez,KCR,135,451,412,85,17,35,113,0.206,0.273,0.4,0.674,2024,mj melendez
 MJ Melendez,KCR,23,65,60,5,1,3,23,0.083,0.154,0.167,0.321,2025,mj melendez
 MJ Melendez,NYM,56,144,120,23,4,17,50,0.192,0.315,0.35,0.665,2026,mj melendez
+MLB Average,NA,NA,NA,NA,NA,NA,NA,NA,0.243,0.312,0.399,0.711,2024,mlb average
+MLB Average,NA,NA,NA,NA,NA,NA,NA,NA,0.245,0.315,0.404,0.719,2025,mlb average
+MLB Average,NA,NA,NA,NA,NA,NA,NA,NA,0.244,0.318,0.4,0.719,2026,mlb average
 Moisés Ballesteros,CHC,20,66,57,17,2,9,12,0.298,0.394,0.474,0.868,2025,moisés ballesteros
 Moisés Ballesteros,2TM,104,352,317,68,9,30,82,0.215,0.281,0.331,0.612,2026,moisés ballesteros
 Mookie Betts,LAD,116,516,450,130,19,61,57,0.289,0.372,0.491,0.863,2024,mookie betts
@@ -1785,7 +1788,7 @@ Randy Vásquez,SDP,1,1,1,0,0,0,0,0,0,0,0,2026,randy vásquez
 Ray Delgado,HOU,20,41,37,9,1,3,7,0.243,0.3,0.351,0.651,2026,ray delgado
 Rece Hinds,CIN,24,51,46,12,5,4,16,0.261,0.333,0.717,1.051,2024,rece hinds
 Rece Hinds,CIN,15,44,43,5,2,1,21,0.116,0.136,0.279,0.415,2025,rece hinds
-Rece Hinds,2TM,13,38,35,4,0,1,19,0.114,0.158,0.2,0.358,2026,rece hinds
+Rece Hinds,3TM,25,71,63,9,0,5,32,0.143,0.211,0.222,0.433,2026,rece hinds
 Reese McGuire,BOS,53,158,139,29,3,13,39,0.209,0.28,0.295,0.575,2024,reese mcguire
 Reese McGuire,CHC,44,140,133,30,9,4,27,0.226,0.245,0.444,0.688,2025,reese mcguire
 Reese McGuire,CHW,11,34,29,5,0,2,9,0.172,0.273,0.172,0.445,2026,reese mcguire
@@ -2008,7 +2011,7 @@ Tommy Edman,LAD,37,153,139,33,6,11,30,0.237,0.294,0.417,0.711,2024,tommy edman
 Tommy Edman,LAD,97,377,346,78,13,19,61,0.225,0.274,0.382,0.655,2025,tommy edman
 Tommy Edman,LAD,84,331,291,72,8,22,67,0.247,0.329,0.385,0.714,2026,tommy edman
 Tommy Kahnle,DET,1,0,0,0,0,0,0,NA,NA,NA,NA,2025,tommy kahnle
-Tommy Pham,2TM,93,401,372,95,7,28,90,0.255,0.309,0.368,0.678,2024,tommy pham
+Tommy Pham,3TM,116,478,440,109,9,35,106,0.248,0.305,0.368,0.674,2024,tommy pham
 Tommy Pham,PIT,120,449,392,96,10,50,94,0.245,0.33,0.37,0.7,2025,tommy pham
 Tommy Pham,2TM,17,35,30,3,1,5,11,0.1,0.229,0.2,0.429,2026,tommy pham
 Tommy Troy,ARI,45,143,129,28,4,13,34,0.217,0.289,0.349,0.638,2026,tommy troy
@@ -2022,7 +2025,7 @@ Travis d'Arnaud,ATL,99,341,307,73,15,24,89,0.238,0.302,0.436,0.739,2024,travis d
 Travis d'Arnaud,LAA,69,231,213,42,6,13,74,0.197,0.255,0.343,0.598,2025,travis d'arnaud
 Travis d'Arnaud,LAA,32,84,76,12,1,6,24,0.158,0.238,0.237,0.475,2026,travis d'arnaud
 Travis Jankowski,TEX,104,207,190,38,1,12,44,0.2,0.266,0.242,0.508,2024,travis jankowski
-Travis Jankowski,2TM,21,49,45,11,0,3,12,0.244,0.286,0.289,0.575,2025,travis jankowski
+Travis Jankowski,3TM,25,50,45,11,0,3,12,0.244,0.286,0.289,0.575,2025,travis jankowski
 Trea Turner,PHI,121,539,505,149,21,27,98,0.295,0.338,0.469,0.807,2024,trea turner
 Trea Turner,PHI,141,639,589,179,15,43,107,0.304,0.355,0.457,0.812,2025,trea turner
 Trea Turner,PHI,157,700,645,156,19,48,147,0.242,0.297,0.378,0.675,2026,trea turner
@@ -2123,7 +2126,7 @@ Victor Vodnik,COL,1,0,0,0,0,0,0,NA,NA,NA,NA,2024,victor vodnik
 Victor Vodnik,COL,1,0,0,0,0,0,0,NA,NA,NA,NA,2025,victor vodnik
 Victor Vodnik,COL,1,0,0,0,0,0,0,NA,NA,NA,NA,2026,victor vodnik
 Vidal Bruján,MIA,102,278,248,55,2,25,54,0.222,0.303,0.319,0.622,2024,vidal bruján
-Vidal Bruján,2TM,59,94,86,21,0,6,21,0.244,0.298,0.302,0.6,2025,vidal bruján
+Vidal Bruján,3TM,60,95,87,22,0,6,21,0.253,0.305,0.31,0.616,2025,vidal bruján
 Vidal Bruján,NYM,9,13,11,1,0,1,1,0.091,0.167,0.091,0.258,2026,vidal bruján
 Vimael Machín,BAL,4,12,11,1,1,1,2,0.091,0.167,0.364,0.53,2025,vimael machín
 Vimael Machín,COL,3,6,6,3,0,0,2,0.5,0.5,0.5,1,2026,vimael machín
@@ -2246,7 +2249,7 @@ Zach Remillard,CHW,15,39,33,8,0,5,10,0.242,0.342,0.333,0.675,2024,zach remillard
 Zack Gelof,OAK,138,547,497,105,17,38,188,0.211,0.27,0.362,0.632,2024,zack gelof
 Zack Gelof,ATH,30,101,92,16,2,7,46,0.174,0.23,0.272,0.502,2025,zack gelof
 Zack Gelof,ATH,111,435,394,101,22,31,107,0.256,0.322,0.475,0.796,2026,zack gelof
-Zack Short,2TM,40,81,63,9,0,14,20,0.143,0.308,0.19,0.498,2024,zack short
+Zack Short,3TM,42,88,70,9,0,14,24,0.129,0.282,0.171,0.454,2024,zack short
 Zack Short,HOU,22,56,50,11,2,4,18,0.22,0.291,0.38,0.671,2025,zack short
 Zack Short,2TM,29,62,50,7,0,8,19,0.14,0.262,0.18,0.442,2026,zack short
 Zak Kent,WSN,1,0,0,0,0,0,0,NA,NA,NA,NA,2026,zak kent

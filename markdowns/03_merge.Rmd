@@ -14,7 +14,7 @@ knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
 
 ## Data Merging
 
-The cleaned datasets are combined using standardized player identifiers and season information. The MLB Stats API and Baseball-Reference datasets are joined using player name keys and year. ABS challenge statistics are then added to the 2026 player records. Player height information is added using MLB player IDs.
+The cleaned datasets are combined using standardized player identifiers and season information. The MLB Stats API and Baseball-Reference datasets are joined using player name keys/IDs and year. ABS challenge statistics are then added to the 2026 player records. Player height information is added using MLB player IDs.
 
 ## 1. Read Cleaned Data
 
@@ -128,66 +128,9 @@ clean_step1 |>
   dplyr::count(year)
 ```
 
-## 5. Compare Overlapping Batting Statistics
-
-The batting statistics from the MLB Stats API and Baseball-Reference are compared to check that the merged data is consistent.
-
-```{r compare overlapping batting stats}
-clean_step1 = clean_step1 |>
-  dplyr::mutate(
-    dplyr::across(
-      c(avg.x, avg.y, obp.x, obp.y, slg.x, slg.y, ops.x, ops.y),
-      as.numeric
-    )
-  )
-
-ops_differences <- clean_step1 |>
-  dplyr::mutate(
-    avg_difference = abs(avg.x - avg.y),
-    obp_difference = abs(obp.x - obp.y),
-    slg_difference = abs(slg.x - slg.y),
-    ops_difference = abs(ops.x - ops.y)
-  ) |>
-  dplyr::select(
-    player_id,
-    player_name.x,
-    player_name.y,
-    player_key,
-    year,
-    team_name,
-    avg.x,
-    avg.y,
-    obp.x,
-    obp.y,
-    slg.x,
-    slg.y,
-    ops.x,
-    ops.y,
-    avg_difference,
-    obp_difference,
-    slg_difference,
-    ops_difference
-  )
-
-ops_differences |>
-  dplyr::arrange(dplyr::desc(ops_difference)) |>
-  dplyr::slice_head(n = 15)
-```
 
 
-```{r summarizing differences}
-ops_differences |>
-  dplyr::summarise(
-    avg_difference = mean(avg_difference, na.rm = TRUE),
-    obp_difference = mean(obp_difference, na.rm = TRUE),
-    slg_difference = mean(slg_difference, na.rm = TRUE),
-    ops_difference = mean(ops_difference, na.rm = TRUE)
-  )
-```
-
-
-
-## 6. Select Final Batting and ABS Columns
+## 5. Select Final Batting and ABS Columns
 
 ```{r select final columns}
 clean_data = clean_step1 |>
@@ -229,7 +172,7 @@ names(clean_data)
 head(clean_data)
 ```
 
-## 7. Prepare Player Height Information
+## 6. Prepare Player Height Information
 
 Player height is converted into inches. The conversion extracts the feet and inches from the original height values.
 
@@ -277,7 +220,7 @@ head(player_height)
 summary(player_height$height_inches)
 ```
 
-## 8. Add Height to the Main Dataset
+## 7. Add Height to the Main Dataset
 
 ```{r join player height}
 clean_data = clean_data |>
@@ -291,7 +234,7 @@ dim(clean_data)
 sum(is.na(clean_data$height_inches))
 ```
 
-## 9. Create Height Groups
+## 8. Create Height Groups
 
 Players are divided into three groups based on their height.
 
@@ -327,7 +270,7 @@ clean_data |>
   dplyr::count(height_group)
 ```
 
-## 10. Check the Merged Dataset
+## 9. Check the Merged Dataset
 
 ```{r check merged dataset}
 dim(clean_data)
@@ -351,7 +294,7 @@ clean_data |>
   dplyr::count(year, abs_data_matched)
 ```
 
-## 11. Save Merged Data
+## 10. Save Merged Data
 
 ```{r save merged dataset}
 

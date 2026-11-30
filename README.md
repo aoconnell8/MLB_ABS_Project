@@ -7,8 +7,7 @@ ISA 401 Final Project, Fall 2026, Team 1, Section B
 
 | Item | Link |
 |---|---|
-| Dashboard (Tableau Public or Power BI) | [link] |
-| Recorded technical presentation (YouTube, unlisted) | [link] |
+| Dashboard - Tableau Public | https://public.tableau.com:9443/views/ISA401Project_17958131932200/MLBandABS-Isthenewtechnologychangingplayerperformance?:language=en-US&publish=yes&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link | https://public.tableau.com/views/ISA401Project_17958131932200/MLBandABS-Isthenewtechnologychangingplayerperformance?:showVizHome=no 
 | This repository | [link] |
 
 ## Team
