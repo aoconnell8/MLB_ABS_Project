@@ -27,6 +27,12 @@ What one row is: A player and their offensive performance stats from 2024-2026 (
 
 # Getting Baseball Reference Data
 ```{r web scraping Baseball Reference}
+robotstxt::paths_allowed(
+  paths = c("/"),
+  domain = "https://www.baseball-reference.com"
+)
+
+
 mlb_page = rvest::read_html(
   "https://www.baseball-reference.com/leagues/majors/2026-standard-batting.shtml"
 )

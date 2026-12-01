@@ -7,7 +7,8 @@ ISA 401 Final Project, Fall 2026, Team 1, Section B
 
 | Item | Link |
 |---|---|
-| Dashboard - Tableau Public | https://public.tableau.com:9443/views/ISA401Project_17958131932200/MLBandABS-Isthenewtechnologychangingplayerperformance?:language=en-US&publish=yes&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link | https://public.tableau.com/views/ISA401Project_17958131932200/MLBandABS-Isthenewtechnologychangingplayerperformance?:showVizHome=no 
+| Dashboard - Tableau Public | https://public.tableau.com/shared/W6M8X8JPK?:display_count=n&:origin=viz_share_link |
+| Recorded Presentation | https://youtu.be/zI-ioNOxuzU |
 | This repository | [link] |
 
 ## Team
@@ -28,7 +29,7 @@ To what extent is the Automated Ball-Strike Challenge System associated with cha
 
 This project examines how MLB's Automated Ball-Strike (ABS) Challenge System may influence offensive performance by allowing players to challenge ball and strike calls made by home plate umpires. By combining ABS challenge information, MLB player statistics, and additional baseball data collected from multiple sources, we evaluate how challenge activity relates to offensive statistics and player performance.
 
-The project focuses on the relationship between ABS challenges and offensive outcomes, including batting average, on-base percentage, slugging percentage, OPS, strikeouts, walks, and estimated runs gained or lost through challenges. It also examines differences in challenge success across players and height groups, as well as changes in offensive performance before and during the ABS era. This topic is particularly relevant because it explores how the introduction of automated technology may affect players' offensive opportunities, strategic decisions, and overall performance at the plate.
+The project focuses on the relationship between ABS challenges and offensive outcomes. It also examines differences in challenge success across players and height groups, as well as changes in offensive performance before and during the ABS era. This topic is particularly relevant because it explores how the introduction of automated technology may affect players' offensive opportunities, strategic decisions, and overall performance at the plate.
 
 
 ## Data Sources
