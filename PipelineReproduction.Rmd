@@ -141,7 +141,7 @@ Run the four R Markdown documents in the order below. Each stage uses the files 
 
 ### Step 1: Acquire the Raw Data
 
-Open `01 Acquire.Rmd` in RStudio.
+Open `01_aquire.Rmd` in RStudio.
 
 This document collects the original data from the three sources.
 
@@ -180,7 +180,7 @@ Finally, save the original source data in the `data/raw` folder using the filena
 
 ### Step 2: Clean and Transform the Data
 
-Open `02 Clean.Rmd` in RStudio.
+Open `02_clean.Rmd` in RStudio.
 
 This document imports the raw datasets and prepares each source for merging.
 
@@ -239,7 +239,7 @@ Export the cleaned data into the `data/processed` folder:
 
 ### Step 3: Merge the Data Sources
 
-Open `03 Merge.Rmd` in RStudio.
+Open `03_merge.Rmd` in RStudio.
 
 This document reads the cleaned files and combines them into a single player-season dataset.
 
@@ -291,7 +291,7 @@ The intermediate merged dataset is saved as:
 
 ### Step 4: Validate and Summarize the Data
 
-Open `04 Validate and Summarize.Rmd` in RStudio.
+Open `04_validate.Rmd` in RStudio.
 
 This document imports the merged dataset and performs the final data-quality checks.
 
@@ -386,4 +386,4 @@ Before running the project, confirm that:
 - [ ] The validation document runs successfully.
 - [ ] The final `final_dataset.csv` file is created in `data/processed`.
 
-The pipeline should be run in order: **01 Acquire → 02 Clean → 03 Merge → 04 Validate and Summarize**.
+The pipeline should be run in order: **01_acquire → 02_clean → 03_merge → 04_validate **.
