@@ -53,7 +53,7 @@ This project uses 4 R markdown files to cohesively organize data acquisition, cl
 |---|---|---|
 | 1. Acquire | `markdowns/01_acquire.Rmd` | Collects raw data through web scraping, retrieves information through an API, and imports data from a CSV file. It also saves the original datasets in data/raw/. |
 | 2. Clean and transform | `markdowns/02_clean.Rmd` | Cleans and standardizes the individual datasets, renames variables, converts data types, standardizes player names and matching keys, and prepares the datasets for merging. Saves cleaned datasets in data/processed/. |
-| 3. Merge | `markdowns/03_merge.Rmd` | Combines batting statistics from the MLB API and Baseball-Reference using player identifiers, player names, and season. Adds ABS challenge statistics and player height information, handles duplicate team records, compares overlapping statistics, and creates additional variables such as height hroups and ABS data indicators. |
+| 3. Merge | `markdowns/03_merge.Rmd` | Combines batting statistics from the MLB API and Baseball-Reference using player identifiers, player names, and season. Adds ABS challenge statistics and player height information, handles duplicate team records, compares overlapping statistics, and creates additional variables such as height groups and ABS data indicators. |
 | 4. Validate and summarize | `markdowns/04_validate.Rmd` | Checks for duplicate player-season records, missing values, invalid statistics, unmatched records, and challenge total inconsistencies. Produces summary statistics and exports final validated dataset for Tableau analysis.|
 
 Raw files go in `data/raw/`; the cleaned and merged files go in `data/processed/`.
@@ -86,7 +86,7 @@ Raw files go in `data/raw/`; the cleaned and merged files go in `data/processed/
 - One row is: One MLB player-season observation, representing a player's batting statistics for a particular season, along with available ABS challenge statistics and player height information
 - Rows and columns: 2,256 rows and 30 columns
 - Coverage: 2024, 2025, and 2026 MLB regular seasons
-- Unique Players: 1,144 unique MLB player IDs across 3 seasons
+- Unique Players: 1,133 unique MLB player IDs across 3 seasons
 
 The final dataset combines traditional offensive statistics, ABS challenge outcomes, and player height information. This allows us to examine offensive performance across multiple seasons while exploring player-level differences in challenge behavior during the 2026 ABS season.
 
@@ -117,7 +117,7 @@ The final dataset combines traditional offensive statistics, ABS challenge outco
 | win_percentage | Numeric | Percentage of challenges successfully overturned | ABS Challenge Dataset
 | strikeouts_removed | Numeric | Strikeouts removed through successful challenges | ABS Challenge Dataset |
 | walks_gained | Numeric | Walks gained through successful challenges | ABS challenge dataset
-| abs_data_matched | Logical | Indicates whether ABS challenge information was matches to the player-season record | Created during merging
+| abs_data_matched | Logical | Indicates whether ABS challenge information was matched to the player-season record | Created during merging
 | period | Character | Identifies the season as pre-ABS (2024-2025) or ABS-era (2026)
 | height_text | Character | Player height in its original feet-and-inches format | MLB People API
 | height_inches | Integer | Player height converted into total inches | MLB People API/Created during cleaning |

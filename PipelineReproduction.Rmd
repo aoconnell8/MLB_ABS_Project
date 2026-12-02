@@ -52,12 +52,13 @@ The project should be organized as follows:
 Project/
 |
 |-- README.md
+|-- PipelineReproduction.Rmd
 |
-|-- R/
-|   |-- 01 Acquire.Rmd
-|   |-- 02 Clean.Rmd
-|   |-- 03 Merge.Rmd
-|   |-- 04 Validate and Summarize.Rmd
+|-- markdowns/
+|   |-- 01_acquire.Rmd
+|   |-- 02_clean.Rmd
+|   |-- 03_merge.Rmd
+|   |-- 04_validate and Summarize.Rmd
 |
 |-- data/
     |
@@ -76,9 +77,7 @@ Project/
         |-- final_dataset.csv
 ```
 
-The R Markdown documents are stored in the `R` folder. The `data/raw` folder contains the original source data, while the `data/processed` folder contains cleaned and integrated datasets.
-
-The relative file paths in the R Markdown documents use `../data/`. Therefore, the documents should be run from their location in the `R` folder.
+The R Markdown documents are stored in the markdowns folder. The data/raw folder contains the original source data, while the data/processed folder contains cleaned and integrated datasets. The relative file paths in the R Markdown documents use ../data/, so the documents should be run from their location in the markdowns folder.
 
 ## Data Sources
 
@@ -86,31 +85,17 @@ The relative file paths in the R Markdown documents use `../data/`. Therefore, t
 
 Website: https://baseballsavant.mlb.com/leaderboard/abs-challenges
 
-The ABS challenge data was obtained from the Baseball Savant ABS Challenge Leaderboard and imported into R as a CSV file.
+The ABS challenge data was downloaded from the Baseball Savant ABS Challenge Leaderboard as a CSV file.
 
-The dataset contains player-level challenge information, including:
+The downloaded file should be placed in the main data folder using the filename:
 
-- Total challenges
-- Successful challenges
-- Unsuccessful challenges
-- Challenge success percentage
-- Estimated runs above average
-- Estimated runs gained and runs cost
-- Strikeouts removed and walks gained through overturned calls
+abs-challenges-2026-batter.csv
 
-The downloaded file is stored as:
+The acquisition document imports this file using readr::read_csv(). It then saves a copy of the imported data in data/raw/ as:
 
-`data/raw/abs_challenges_raw.csv`
+abs_challenges_raw.csv
 
-The data is imported using:
-
-```r
-abs_raw <- readr::read_csv(
-  "../data/abs-challenges-2026-batter.csv"
-)
-```
-
-If reproducing the project, place the downloaded file in the location and use the filename expected by the R code. The acquisition code should be updated if the filename or directory changes.
+This preserves the original downloaded file and creates a copy in the raw-data folder for the remainder of the project.
 
 ### Source 2: MLB Stats API
 
