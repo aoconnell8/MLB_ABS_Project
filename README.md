@@ -9,15 +9,15 @@ ISA 401 Final Project, Fall 2026, Team 1, Section B
 |---|---|
 | Dashboard - Tableau Public | https://public.tableau.com/shared/W6M8X8JPK?:display_count=n&:origin=viz_share_link |
 | Recorded Presentation | https://youtu.be/zI-ioNOxuzU |
-| This repository | [link] |
+| This repository | https://github.com/aoconnell8/MLB_ABS_Project |
 
 ## Team
 
 | Member | What I built | Portfolio project entry |
 |---|---|---|
-| Joseph Sher |	Retrieved MLB player statistics through an API, scraped Baseball-Reference batting data, collected player height information, and cleaned and merged multiple datasets for the offensive player performance portion of the project. Developed analyses examining challenge activity, challenge success, offensive performance, and player characteristics.|
-| Anna O'Connell | Developed Tableau visualizations examining ABS challenge frequency, challenge success rates, and differences in challenge outcomes among players. Helped evaluate how successful challenges related to offensive opportunities, including runs gained and runs cost. | [ ] |
-| Baiden Gallo | Examined offensive performance trends across the 2024, 2025, and 2026 seasons. Developed visualizations comparing batting average, OPS, on-base percentage, slugging percentage, strikeout rates, and walk rates, and helped interpret the results. | [ ] |
+| Joseph Sher |	Retrieved MLB player statistics through an API, scraped Baseball-Reference batting data, collected player height information, and cleaned and merged multiple datasets for the offensive player performance portion of the project. Developed analyses examining challenge activity, challenge success, offensive performance, and player characteristics.|https://josephsher1109.github.io/portfolio/|
+| Anna O'Connell | Developed Tableau visualizations examining ABS challenge frequency, challenge success rates, and differences in challenge outcomes among players. Helped evaluate how successful challenges related to offensive opportunities, including net runs from challenges. |https://aoconnell8.github.io/portfolio/|
+| Baiden Gallo | Examined offensive performance trends across the 2024, 2025, and 2026 seasons. Developed visualizations comparing batting average, OPS, on-base percentage, slugging percentage, strikeout rates, and walk rates, and helped interpret the results. | https://baidenjg26.github.io/portfolio/ |
 
 Each member adds this project to their own portfolio site, in their own words, with a link
 back to this repository and the dashboard, and updates the Skills section of their portfolio
